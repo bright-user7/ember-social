@@ -1,0 +1,1115 @@
+
+ember.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember – Social Network</title>
+
+<style>
+:root {
+  --primary: #f16b4f;
+  --primary-dark: #d95037;
+  --bg: #fffaf6;
+  --card: #ffffff;
+  --text: #252525;
+  --muted: #858585;
+  --border: #eee8e2;
+  --soft: #fff0e9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+header {
+  height: 70px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--primary);
+  letter-spacing: -1px;
+}
+
+.logo span { color: #292929; }
+
+.header-right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--soft);
+}
+
+button.primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 11px 19px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+button.primary:hover { background: var(--primary-dark); }
+
+button.secondary {
+  background: var(--soft);
+  color: var(--primary-dark);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.layout {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 620px) 250px;
+  gap: 25px;
+}
+
+.sidebar, .rightbar {
+  position: sticky;
+  top: 95px;
+  height: fit-content;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  margin-bottom: 5px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #666;
+}
+
+.nav-item:hover, .nav-item.active {
+  background: var(--soft);
+  color: var(--primary-dark);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 19px;
+  margin-bottom: 18px;
+}
+
+h2 { font-size: 21px; margin: 0 0 17px; }
+h3 { font-size: 16px; margin: 0; }
+
+.muted { color: var(--muted); font-size: 13px; }
+
+.composer textarea {
+  width: 100%;
+  min-height: 85px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  padding: 10px 0;
+  font-size: 15px;
+}
+
+.composer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+.post-user { flex: 1; }
+
+.post-content {
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.post-image {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 12px;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.post-actions {
+  display: flex;
+  gap: 22px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+  margin-top: 15px;
+}
+
+.action {
+  background: none;
+  border: none;
+  color: #777;
+  font-size: 14px;
+  padding: 4px;
+}
+
+.action:hover, .action.liked { color: var(--primary); }
+
+.comment-list {
+  background: #fffaf6;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.comment-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+input, textarea, .search-input {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  outline: none;
+  width: 100%;
+  background: white;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--primary);
+}
+
+.search-input { margin-bottom: 18px; }
+
+.profile-cover {
+  height: 120px;
+  background: linear-gradient(120deg, #f16b4f, #ffbd8f);
+  border-radius: 13px;
+  margin-bottom: -40px;
+}
+
+.profile-info { padding-top: 0; }
+.profile-info .avatar {
+  width: 85px;
+  height: 85px;
+  border: 5px solid white;
+}
+
+.stats {
+  display: flex;
+  gap: 25px;
+  margin: 18px 0;
+}
+
+.stats strong { display: block; font-size: 19px; }
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.person-info { flex: 1; min-width: 0; }
+
+.notification {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.message-layout {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 15px;
+  min-height: 400px;
+}
+
+.message-list { border-right: 1px solid var(--border); padding-right: 10px; }
+
+.chat-user {
+  padding: 12px 5px;
+  cursor: pointer;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.chat-user:hover { background: var(--soft); }
+
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat-messages {
+  flex: 1;
+  min-height: 250px;
+  max-height: 340px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.bubble {
+  padding: 10px 13px;
+  border-radius: 13px;
+  max-width: 80%;
+  background: #f4eee9;
+  align-self: flex-start;
+  overflow-wrap: anywhere;
+}
+
+.bubble.mine {
+  background: var(--soft);
+  align-self: flex-end;
+}
+
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg);
+}
+
+.auth-box {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 35px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 410px;
+}
+
+.auth-box input { margin: 9px 0; }
+
+.hidden { display: none !important; }
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px 10px;
+}
+
+@media(max-width: 900px) {
+  .layout { grid-template-columns: 65px minmax(0, 1fr); }
+  .sidebar .nav-item { justify-content: center; font-size: 0; }
+  .sidebar .nav-item span { font-size: 20px; }
+  .rightbar { display: none; }
+}
+
+@media(max-width: 550px) {
+  header { padding: 0 14px; }
+  .layout {
+    display: block;
+    margin: 15px auto 80px;
+    padding: 0 10px;
+  }
+  .sidebar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    background: white;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 5px;
+  }
+  .sidebar .nav-item {
+    margin: 0;
+    padding: 12px 9px;
+  }
+  .sidebar .nav-item span { font-size: 20px; }
+  .message-layout { grid-template-columns: 105px 1fr; }
+  .auth-box { padding: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUTHENTICATION -->
+
+<section id="authScreen" class="auth-screen">
+  <div class="auth-box">
+    <div class="logo">🔥 Ember<span>.</span></div>
+    <p class="muted">Share your world. Find your people.</p>
+
+    <div id="loginForm">
+      <h2>Welcome back!</h2>
+      <input id="loginEmail" type="email" placeholder="Email address">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button class="primary" style="width:100%" onclick="login()">Log in</button>
+      <p class="muted">New to Ember?
+        <a href="#" onclick="showSignup()">Create an account</a>
+      </p>
+    </div>
+
+    <div id="signupForm" class="hidden">
+      <h2>Create your account</h2>
+      <input id="signupName" placeholder="Full name">
+      <input id="signupUsername" placeholder="Username">
+      <input id="signupEmail" type="email" placeholder="Email address">
+      <input id="signupPassword" type="password" placeholder="Password (6+ characters)">
+      <button class="primary" style="width:100%" onclick="signup()">Sign up</button>
+      <p class="muted">Already registered?
+        <a href="#" onclick="showLogin()">Log in</a>
+      </p>
+    </div>
+    <p id="authError" style="color:#d95037;font-size:13px"></p>
+  </div>
+</section>
+
+<!-- MAIN APP -->
+
+<div id="app" class="hidden">
+
+<header>
+  <div class="logo">🔥 Ember<span>.</span></div>
+  <div class="header-right">
+    <button class="secondary" onclick="navigate('notifications')">🔔 <span id="notificationCount"></span></button>
+    <img id="headerAvatar" class="avatar">
+  </div>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+  <div class="nav-item active" onclick="navigate('home')" data-page="home"><span>🏠</span> Home</div>
+  <div class="nav-item" onclick="navigate('explore')" data-page="explore"><span>🔍</span> Explore</div>
+  <div class="nav-item" onclick="navigate('messages')" data-page="messages"><span>💬</span> Messages</div>
+  <div class="nav-item" onclick="navigate('notifications')" data-page="notifications"><span>🔔</span> Notifications</div>
+  <div class="nav-item" onclick="navigate('profile')" data-page="profile"><span>👤</span> Profile</div>
+  <div class="nav-item" onclick="logout()"><span>🚪</span> Log out</div>
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main id="content"></main>
+
+<!-- RIGHT SIDEBAR -->
+
+<aside class="rightbar">
+  <div class="card">
+    <h3>People to discover</h3>
+    <div id="suggestions"></div>
+  </div>
+  <div class="card">
+    <h3>About Ember</h3>
+    <p class="muted">A little space to share ideas, meet people and keep your world connected.</p>
+    <p class="muted">Made for meaningful connections. ❤️</p>
+  </div>
+</aside>
+
+</div>
+</div>
+
+<script>
+// ===================================
+// EMBER DATA AND STORAGE
+// ===================================
+
+const DB = "ember_social_v1";
+
+function loadDB() {
+  try {
+    return JSON.parse(localStorage.getItem(DB)) || {
+      users: [],
+      posts: [],
+      notifications: [],
+      messages: []
+    };
+  } catch {
+    return {users:[],posts:[],notifications:[],messages:[]};
+  }
+}
+
+let db = loadDB();
+let currentUser = null;
+let activePage = "home";
+let activeChat = null;
+let searchQuery = "";
+
+function save() {
+  localStorage.setItem(DB, JSON.stringify(db));
+}
+
+function id() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+}
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function avatar(user) {
+  return user.avatar ||
+    "https://ui-avatars.com/api/?name=" +
+    encodeURIComponent(user.name) + "&background=ffe0d2&color=ba4b32";
+}
+
+function getUser(userId) {
+  return db.users.find(u => u.id === userId);
+}
+
+function notify(userId, text, from = currentUser.id) {
+  if (userId === from) return;
+  db.notifications.unshift({
+    id:id(),
+    userId,
+    from,
+    text,
+    date:Date.now(),
+    read:false
+  });
+}
+
+function requireLogin() {
+  if (!currentUser) {
+    showLogin();
+    return false;
+  }
+  return true;
+}
+
+// ===================================
+// SIGN UP AND LOGIN
+// ===================================
+
+function showSignup() {
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("signupForm").classList.remove("hidden");
+  document.getElementById("authError").textContent = "";
+}
+
+function showLogin() {
+  document.getElementById("signupForm").classList.add("hidden");
+  document.getElementById("loginForm").classList.remove("hidden");
+  document.getElementById("authError").textContent = "";
+}
+
+function signup() {
+  const name = document.getElementById("signupName").value.trim();
+  const username = document.getElementById("signupUsername").value.trim().replace(/^@/,"");
+  const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+  const password = document.getElementById("signupPassword").value;
+
+  if (!name || !username || !email || password.length < 6) {
+    return error("Fill in all fields. Password must be at least 6 characters.");
+  }
+
+  if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+    return error("Username can contain letters, numbers and underscores.");
+  }
+
+  if (db.users.some(u => u.email === email || u.username.toLowerCase() === username.toLowerCase())) {
+    return error("Email or username is already registered.");
+  }
+
+  const user = {
+    id:id(),
+    name,
+    username,
+    email,
+    password,
+    bio:"New to Ember! ✨",
+    avatar:"",
+    following:[],
+    joined:Date.now()
+  };
+
+  db.users.push(user);
+  save();
+  enterApp(user);
+}
+
+function login() {
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value;
+
+  const user = db.users.find(u => u.email === email && u.password === password);
+
+  if (!user) return error("Incorrect email or password.");
+  enterApp(user);
+}
+
+function error(message) {
+  document.getElementById("authError").textContent = message;
+}
+
+function enterApp(user) {
+  currentUser = user;
+  document.getElementById("authScreen").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("headerAvatar").src = avatar(user);
+  navigate("home");
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("authScreen").classList.remove("hidden");
+  showLogin();
+}
+
+// ===================================
+// NAVIGATION
+// ===================================
+
+function navigate(page) {
+  if (!requireLogin()) return;
+
+  activePage = page;
+  document.querySelectorAll(".nav-item").forEach(item => {
+    item.classList.toggle("active", item.dataset.page === page);
+  });
+
+  render();
+}
+
+function render() {
+  updateNotifications();
+  renderSuggestions();
+
+  const content = document.getElementById("content");
+
+  if (activePage === "home") content.innerHTML = homePage();
+  if (activePage === "explore") content.innerHTML = explorePage();
+  if (activePage === "profile") content.innerHTML = profilePage(currentUser.id);
+  if (activePage === "userProfile") content.innerHTML = profilePage(window.viewingUser);
+  if (activePage === "notifications") content.innerHTML = notificationsPage();
+  if (activePage === "messages") content.innerHTML = messagesPage();
+
+  if (activePage === "home" || activePage === "explore") {
+    renderPosts();
+  }
+
+  if (activePage === "messages" && activeChat) renderChat();
+}
+
+// ===================================
+// HOME FEED
+// ===================================
+
+function homePage() {
+  return `
+    <h2>Good to see you, ${safe(currentUser.name)} 👋</h2>
+    <div class="card composer">
+      <h3>What's happening?</h3>
+      <textarea id="postText" maxlength="2000" placeholder="Share something with the Ember community..."></textarea>
+      <div class="composer-bottom">
+        <span class="muted">✨ Your voice matters.</span>
+        <button class="primary" onclick="createPost()">Publish post</button>
+      </div>
+    </div>
+    <div id="posts"></div>
+  `;
+}
+
+function createPost() {
+  const input = document.getElementById("postText");
+  const text = input.value.trim();
+
+  if (!text) return alert("Write something before publishing.");
+
+  db.posts.unshift({
+    id:id(),
+    userId:currentUser.id,
+    text,
+    likes:[],
+    comments:[],
+    date:Date.now()
+  });
+
+  save();
+  render();
+}
+
+function renderPosts() {
+  const container = document.getElementById("posts");
+  if (!container) return;
+
+  let posts = [...db.posts];
+
+  if (activePage === "home") {
+    posts = posts.filter(p =>
+      p.userId === currentUser.id ||
+      currentUser.following.includes(p.userId)
+    );
+  }
+
+  if (activePage === "explore" && searchQuery) {
+    posts = posts.filter(p => {
+      const user = getUser(p.userId);
+      return p.text.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        user?.username.toLowerCase().includes(searchQuery.toLowerCase());
+    });
+  }
+
+  if (!posts.length) {
+    container.innerHTML = `<div class="card empty">No posts yet. Start a conversation! ✨</div>`;
+    return;
+  }
+
+  container.innerHTML = posts.map(post => {
+    const user = getUser(post.userId);
+    if (!user) return "";
+
+    const liked = post.likes.includes(currentUser.id);
+
+    return `
+      <article class="card">
+        <div class="post-header">
+          <img class="avatar" src="${safe(avatar(user))}">
+          <div class="post-user">
+            <h3><a href="#" onclick="viewProfile('${post.userId}')">${safe(user.name)}</a></h3>
+            <span class="muted">@${safe(user.username)} · ${timeAgo(post.date)}</span>
+          </div>
+          ${post.userId === currentUser.id
+            ? `<button class="action" onclick="deletePost('${post.id}')">🗑</button>`
+            : ""}
+        </div>
+
+        <div class="post-content">${safe(post.text)}</div>
+
+        <div class="post-actions">
+          <button class="action ${liked ? "liked" : ""}" onclick="toggleLike('${post.id}')">
+            ${liked ? "❤️" : "🤍"} ${post.likes.length}
+          </button>
+          <button class="action" onclick="toggleComments('${post.id}')">
+            💬 ${post.comments.length} Comments
+          </button>
+        </div>
+
+        <div id="comments-${post.id}" class="hidden">
+          <div class="comment-list">
+            ${post.comments.map(c => {
+              const commenter = getUser(c.userId);
+              return `<p><strong>${safe(commenter?.username || "User")}:</strong> ${safe(c.text)}</p>`;
+            }).join("") || '<span class="muted">No comments yet.</span>'}
+          </div>
+          <div class="comment-input">
+            <input id="commentInput-${post.id}" placeholder="Write a comment..." maxlength="500">
+            <button class="primary" onclick="addComment('${post.id}')">Send</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function deletePost(postId) {
+  const post = db.posts.find(p => p.id === postId);
+  if (!post || post.userId !== currentUser.id) return;
+
+  if (!confirm("Delete this post?")) return;
+  db.posts = db.posts.filter(p => p.id !== postId);
+  save();
+  render();
+}
+
+function toggleLike(postId) {
+  const post = db.posts.find(p => p.id === postId);
+  if (!post) return;
+
+  if (post.likes.includes(currentUser.id)) {
+    post.likes = post.likes.filter(id => id !== currentUser.id);
+  } else {
+    post.likes.push(currentUser.id);
+    notify(post.userId, "liked your post");
+  }
+
+  save();
+  render();
+}
+
+function toggleComments(postId) {
+  document.getElementById("comments-" + postId).classList.toggle("hidden");
+}
+
+function addComment(postId) {
+  const post = db.posts.find(p => p.id === postId);
+  const input = document.getElementById("commentInput-" + postId);
+  const text = input.value.trim();
+
+  if (!text || !post) return;
+
+  post.comments.push({
+    id:id(),
+    userId:currentUser.id,
+    text,
+    date:Date.now()
+  });
+
+  notify(post.userId, "commented on your post");
+  save();
+  render();
+  document.getElementById("comments-" + postId)?.classList.remove("hidden");
+}
+
+// ===================================
+// EXPLORE AND SEARCH
+// ===================================
+
+function explorePage() {
+  return `
+    <h2>Discover Ember 🌎</h2>
+    <input class="search-input" placeholder="Search people and posts..."
+      value="${safe(searchQuery)}" oninput="search(this.value)">
+    <div id="peopleResults"></div>
+    <h3 style="margin-bottom:15px">Explore posts</h3>
+    <div id="posts"></div>
+  `;
+}
+
+function search(value) {
+  searchQuery = value;
+
+  const people = db.users.filter(u =>
+    u.id !== currentUser.id &&
+    (u.name.toLowerCase().includes(value.toLowerCase()) ||
+     u.username.toLowerCase().includes(value.toLowerCase()))
+  );
+
+  const results = document.getElementById("peopleResults");
+
+  results.innerHTML = value.trim() ? `
+    <div class="card">
+      <h3>People</h3>
+      ${people.map(u => `
+        <div class="person">
+          <img class="avatar" src="${safe(avatar(u))}">
+          <div class="person-info">
+            <strong>${safe(u.name)}</strong>
+            <div class="muted">@${safe(u.username)}</div>
+          </div>
+          <button class="secondary" onclick="viewProfile('${u.id}')">View</button>
+        </div>
+      `).join("") || '<p class="muted">No people found.</p>'}
+    </div>
+  ` : "";
+
+  renderPosts();
+}
+
+// ===================================
+// USER PROFILES
+// ===================================
+
+function viewProfile(userId) {
+  window.viewingUser = userId;
+  navigate("userProfile");
+}
+
+function profilePage(userId) {
+  const user = getUser(userId);
+  if (!user) return "<div class='card'>User not found.</div>";
+
+  const own = user.id === currentUser.id;
+  const following = currentUser.following.includes(user.id);
+  const followers = db.users.filter(u => u.following.includes(user.id)).length;
+  const posts = db.posts.filter(p => p.userId === user.id);
+
+  return `
+    <div class="card">
+      <div class="profile-cover"></div>
+      <div class="profile-info">
+        <img class="avatar" src="${safe(avatar(user))}">
+        <h2>${safe(user.name)}</h2>
+        <p class="muted">@${safe(user.username)}</p>
+        <p>${safe(user.bio)}</p>
+
+        <div class="stats">
+          <div><strong>${posts.length}</strong><span class="muted">Posts</span></div>
+          <div><strong>${followers}</strong><span class="muted">Followers</span></div>
+          <div><strong>${user.following.length}</strong><span class="muted">Following</span></div>
+        </div>
+
+        ${own
+          ? `<button class="secondary" onclick="editProfile()">✏️ Edit profile</button>`
+          : `<button class="primary" onclick="toggleFollow('${user.id}')">${following ? "Unfollow" : "Follow"}</button>
+             <button class="secondary" onclick="startChat('${user.id}')">💬 Message</button>`
+        }
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:15px">Posts by ${safe(user.name)}</h3>
+    ${posts.map(p => `
+      <div class="card">
+        <p class="post-content">${safe(p.text)}</p>
+        <span class="muted">${timeAgo(p.date)} · ❤️ ${p.likes.length}</span>
+      </div>
+    `).join("") || '<div class="card empty">No posts yet.</div>'}
+  `;
+}
+
+function editProfile() {
+  const name = prompt("Your display name:", currentUser.name);
+  if (name === null) return;
+  if (!name.trim()) return alert("Name cannot be empty.");
+
+  const bio = prompt("Your bio:", currentUser.bio);
+  if (bio === null) return;
+
+  currentUser.name = name.trim();
+  currentUser.bio = bio.trim().slice(0,300);
+  save();
+  render();
+  document.getElementById("headerAvatar").src = avatar(currentUser);
+}
+
+function toggleFollow(userId) {
+  const user = getUser(userId);
+  if (!user || user.id === currentUser.id) return;
+
+  if (currentUser.following.includes(userId)) {
+    currentUser.following = currentUser.following.filter(id => id !== userId);
+  } else {
+    currentUser.following.push(userId);
+    notify(userId, "started following you");
+  }
+
+  save();
+  render();
+}
+
+// ===================================
+// NOTIFICATIONS
+// ===================================
+
+function updateNotifications() {
+  const count = db.notifications.filter(n =>
+    n.userId === currentUser.id && !n.read
+  ).length;
+
+  document.getElementById("notificationCount").textContent =
+    count ? count : "";
+}
+
+function notificationsPage() {
+  const items = db.notifications.filter(n =>
+    n.userId === currentUser.id
+  );
+
+  items.forEach(n => n.read = true);
+  save();
+
+  return `
+    <h2>Notifications 🔔</h2>
+    <div class="card">
+      ${items.map(n => {
+        const user = getUser(n.from);
+        return `
+          <div class="notification">
+            <strong>${safe(user?.name || "Someone")}</strong>
+            ${safe(n.text)}
+            <div class="muted">${timeAgo(n.date)}</div>
+          </div>
+        `;
+      }).join("") || '<div class="empty">You are all caught up! ✨</div>'}
+    </div>
+  `;
+}
+
+// ===================================
+// PRIVATE MESSAGING
+// ===================================
+
+function startChat(userId) {
+  activeChat = userId;
+  navigate("messages");
+}
+
+function messagesPage() {
+  const people = db.users.filter(u =>
+    u.id !== currentUser.id &&
+    db.messages.some(m =>
+      (m.from === currentUser.id && m.to === u.id) ||
+      (m.from === u.id && m.to === currentUser.id)
+    )
+  );
+
+  if (activeChat && !getUser(activeChat)) activeChat = null;
+
+  return `
+    <h2>Messages 💬</h2>
+    <div class="card message-layout">
+      <div class="message-list">
+        <strong>Chats</strong>
+        ${people.map(u => `
+          <div class="chat-user" onclick="startChat('${u.id}')">
+            <strong>${safe(u.name)}</strong>
+            <div class="muted">@${safe(u.username)}</div>
+          </div>
+        `).join("")}
+        ${!people.length ? '<p class="muted">No chats yet.</p>' : ""}
+      </div>
+
+      <div class="chat-area">
+        <div id="chatTitle">
+          ${activeChat ? safe(getUser(activeChat)?.name || "") : "Choose a conversation"}
+        </div>
+        <div id="chatMessages" class="chat-messages">
+          ${activeChat ? "" : '<p class="empty">Select someone to start chatting.</p>'}
+        </div>
+        ${activeChat ? `
+          <div class="comment-input">
+            <input id="messageInput" placeholder="Write a message..." maxlength="1000"
+              onkeydown="if(event.key==='Enter')sendMessage()">
+            <button class="primary" onclick="sendMessage()">Send</button>
+          </div>
+        ` : ""}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Find someone to message</h3>
+      ${db.users.filter(u => u.id !== currentUser.id).map(u => `
+        <div class="person">
+          <img class="avatar" src="${safe(avatar(u))}">
+          <div class="person-info">
+            <strong>${safe(u.name)}</strong>
+            <div class="muted">@${safe(u.username)}</div>
+          </div>
+          <button class="secondary" onclick="startChat('${u.id}')">Message</button>
+        </div>
+      `).join("") || '<p class="muted">No other users yet.</p>'}
+    </div>
+  `;
+}
+
+function renderChat() {
+  const container = document.getElementById("chatMessages");
+  if (!container) return;
+
+  const messages = db.messages.filter(m =>
+    (m.from === currentUser.id && m.to === activeChat) ||
+    (m.from === activeChat && m.to === currentUser.id)
+  );
+
+  container.innerHTML = messages.map(m => `
+    <div class="bubble ${m.from === currentUser.id ? "mine" : ""}">
+      ${safe(m.text)}
+      <div class="muted">${timeAgo(m.date)}</div>
+    </div>
+  `).join("") || '<p class="muted">Say hello! 👋</p>';
+
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendMessage() {
+  const input = document.getElementById("messageInput");
+  const text = input.value.trim();
+
+  if (!text || !activeChat) return;
+
+  db.messages.push({
+    id:id(),
+    from:currentUser.id,
+    to:activeChat,
+    text,
+    date:Date.now()
+  });
+
+  notify(activeChat, "sent you a message");
+
+  save();
+  renderChat();
+  input.value = "";
+}
+
+// ===================================
+// SUGGESTIONS AND TIME
+// ===================================
+
+function renderSuggestions() {
+  const container = document.getElementById("suggestions");
+  if (!container) return;
+
+  const users = db.users.filter(u =>
+    u.id !== currentUser.id &&
+    !currentUser.following.includes(u.id)
+  ).slice(0,5);
+
+  container.innerHTML = users.map(u => `
+    <div class="person">
+      <img class="avatar" src="${safe(avatar(u))}">
+      <div class="person-info">
+        <strong>${safe(u.name)}</strong>
+        <div class="muted">@${safe(u.username)}</div>
+      </div>
+      <button class="secondary" onclick="toggleFollow('${u.id}')">+</button>
+    </div>
+  `).join("") || '<p class="muted">No suggestions yet.</p>';
+}
+
+function timeAgo(date) {
+  const seconds = Math.floor((Date.now() - date) / 1000);
+  if (seconds < 60) return "Just now";
+  if (seconds < 3600) return Math.floor(seconds/60) + "m ago";
+  if (seconds < 86400) return Math.floor(seconds/3600) + "h ago";
+  if (seconds < 604800) return Math.floor(seconds/86400) + "d ago";
+  return new Date(date).toLocaleDateString();
+}
+
+// ===================================
+// START APPLICATION
+// ===================================
+
+showLogin();
+
+</script>
+</body>
+</html>
