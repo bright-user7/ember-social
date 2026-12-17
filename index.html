@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember Social</title>
+<style>
+:root {
+  --orange: #f26b38;
+  --dark: #24242b;
+  --muted: #85858e;
+  --bg: #f7f7f9;
+  --white: #fff;
+  --border: #ededf0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+header {
+  height: 68px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.logo {
+  color: var(--orange);
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.search {
+  width: 35%;
+  max-width: 380px;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 11px 16px;
+  background: var(--bg);
+}
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffe0d1;
+  color: #b84c25;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.layout {
+  max-width: 1250px;
+  margin: 25px auto;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: 215px minmax(0, 620px) 250px;
+  gap: 22px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 17px;
+}
+nav button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 13px 12px;
+  text-align: left;
+  border-radius: 10px;
+  color: #555;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+nav button:hover, nav button.active {
+  background: #fff0e9;
+  color: var(--orange);
+}
+.primary {
+  background: var(--orange);
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-weight: bold;
+}
+.secondary {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 9px;
+  padding: 9px 13px;
+  color: var(--dark);
+}
+h2 { font-size: 21px; margin: 0 0 17px; }
+h3 { font-size: 16px; margin: 0 0 8px; }
+.muted { color: var(--muted); font-size: 13px; }
+.composer textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #fafafa;
+  border-radius: 10px;
+  padding: 13px;
+  resize: vertical;
+  min-height: 75px;
+  outline-color: var(--orange);
+}
+.composer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+.post-head {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.post-head strong { display: block; }
+.post-text { line-height: 1.6; white-space: pre-wrap; }
+.post-actions {
+  display: flex;
+  gap: 9px;
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+  margin-top: 14px;
+}
+.action {
+  border: 0;
+  background: transparent;
+  color: #666;
+  padding: 7px;
+  border-radius: 7px;
+}
+.action:hover { background: #fff0e9; color: var(--orange); }
+.action.liked { color: #e34f67; }
+.comment-area {
+  display: none;
+  margin-top: 12px;
+}
+.comment-area input, .field {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  margin: 6px 0;
+}
+.comment {
+  background: #f7f7f9;
+  border-radius: 9px;
+  padding: 9px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 13px 0;
+}
+.person-info { flex: 1; min-width: 0; }
+.person-info strong { font-size: 13px; }
+.person-info small { display: block; color: var(--muted); }
+.profile-cover {
+  background: linear-gradient(120deg,#ffb28c,#f26b38);
+  height: 105px;
+  border-radius: 12px;
+}
+.profile-top { margin-top: -30px; padding-left: 12px; }
+.profile-top .avatar {
+  width: 65px; height: 65px;
+  border: 4px solid white;
+  font-size: 22px;
+}
+.stat-row { display: flex; gap: 25px; margin-top: 17px; }
+.stat-row strong { display: block; }
+.notice {
+  background: #fff3ed;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+.message-row {
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.message-row:hover { background: #fff7f3; }
+.message-window {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+}
+.bubble {
+  background: #fff0e9;
+  border-radius: 12px;
+  padding: 10px;
+  margin: 8px 0;
+  max-width: 85%;
+}
+.bubble.mine {
+  background: #f1f1f5;
+  margin-left: auto;
+}
+.empty { text-align: center; color: var(--muted); padding: 35px 10px; }
+.view { display: none; }
+.view.active { display: block; }
+#auth {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(140deg,#fff4ee,#f7f7fa);
+}
+.auth-card {
+  background: white;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 410px;
+  padding: 32px;
+  box-shadow: 0 12px 45px #2221;
+}
+.auth-card .logo { text-align: center; margin-bottom: 12px; }
+.auth-card h2 { text-align: center; }
+.auth-card p { text-align: center; color: var(--muted); font-size: 14px; }
+.full { width: 100%; margin-top: 10px; }
+.hidden { display: none !important; }
+.mobile-menu { display: none; }
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px; }
+
+@media(max-width:950px) {
+  .layout { grid-template-columns: 180px minmax(0,1fr); }
+  .right-side { display: none; }
+}
+@media(max-width:650px) {
+  header { padding: 0 13px; }
+  .search { width: 43%; }
+  .layout { display: block; padding: 0 10px; margin-top: 12px; }
+  .left-side { display: none; }
+  .mobile-menu { display: flex; gap: 5px; overflow-x: auto; margin-bottom: 12px; }
+  .mobile-menu button { white-space: nowrap; }
+  .card { padding: 14px; }
+}
+</style>
+</head>
+<body>
+
+<section id="auth">
+  <div class="auth-card">
+    <div class="logo">ember.</div>
+    <h2>Welcome to Ember</h2>
+    <p>Share your world. Connect with people.</p>
+    <label for="displayName">Your display name</label>
+    <input class="field" id="displayName" placeholder="Enter your name" maxlength="35">
+    <button class="primary full" onclick="enterApp()">Continue to Ember</button>
+    <p class="muted">This is a local demo account. No real password is collected.</p>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+<header>
+  <div class="logo">ember.</div>
+  <input class="search" id="searchInput" placeholder="Search posts and people..." oninput="searchPosts()">
+  <div class="header-user">
+    <span class="muted" id="headerName"></span>
+    <div class="avatar" id="headerAvatar">E</div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="left-side">
+    <div class="card">
+      <nav>
+        <button class="active" onclick="showView('home',this)">⌂ &nbsp; Home</button>
+        <button onclick="showView('profile',this)">♙ &nbsp; My Profile</button>
+        <button onclick="showView('messages',this)">✉ &nbsp; Messages</button>
+        <button onclick="showView('notifications',this)">♧ &nbsp; Notifications</button>
+        <button onclick="showView('people',this)">♧ &nbsp; Discover People</button>
+      </nav>
+      <button class="primary full" onclick="showView('home')">＋ Create a post</button>
+    </div>
+    <div class="card">
+      <h3>About Ember</h3>
+      <p class="muted">A place to share ideas, discover people and stay connected.</p>
+    </div>
+  </aside>
+
+  <main>
+    <div class="mobile-menu">
+      <button class="secondary" onclick="showView('home')">Home</button>
+      <button class="secondary" onclick="showView('profile')">Profile</button>
+      <button class="secondary" onclick="showView('messages')">Messages</button>
+      <button class="secondary" onclick="showView('notifications')">Alerts</button>
+      <button class="secondary" onclick="showView('people')">People</button>
+    </div>
+
+    <section id="home" class="view active">
+      <div class="card composer">
+        <h2>What's happening?</h2>
+        <textarea id="postText" placeholder="Share something with the Ember community..." maxlength="1000"></textarea>
+        <div class="composer-bottom">
+          <span class="muted">Share your thoughts ✨</span>
+          <button class="primary" onclick="createPost()">Publish post</button>
+        </div>
+      </div>
+      <div id="feed"></div>
+    </section>
+
+    <section id="profile" class="view">
+      <div class="card">
+        <div class="profile-cover"></div>
+        <div class="profile-top"><div class="avatar" id="profileAvatar">E</div></div>
+        <h2 id="profileName" style="margin-top:12px"></h2>
+        <p class="muted">Welcome to my Ember profile!</p>
+        <div class="stat-row">
+          <div><strong id="myPostCount">0</strong><small class="muted">Posts</small></div>
+          <div><strong id="myFollowerCount">0</strong><small class="muted">Followers</small></div>
+          <div><strong id="myFollowingCount">0</strong><small class="muted">Following</small></div>
+        </div>
+      </div>
+      <h2>My posts</h2>
+      <div id="myPosts"></div>
+    </section>
+
+    <section id="people" class="view">
+      <div class="card">
+        <h2>Discover people</h2>
+        <p class="muted">Find people in this demo community.</p>
+        <div id="peopleList"></div>
+      </div>
+    </section>
+
+    <section id="notifications" class="view">
+      <div class="card">
+        <h2>Notifications</h2>
+        <div id="notificationList"></div>
+      </div>
+    </section>
+
+    <section id="messages" class="view">
+      <div class="card">
+        <h2>Messages</h2>
+        <p class="muted">Choose a demo user to start a conversation.</p>
+        <div id="messagePeople"></div>
+        <div id="chatArea"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="right-side">
+    <div class="card">
+      <h3>People to discover</h3>
+      <div id="suggestedPeople"></div>
+      <button class="secondary full" onclick="showView('people')">See everyone</button>
+    </div>
+    <div class="card">
+      <h3>Community reminder</h3>
+      <p class="muted">Be kind, share thoughtfully and respect other people.</p>
+    </div>
+  </aside>
+</div>
+<footer>Ember Social · A community demo</footer>
+</div>
+
+<script>
+const demoPeople = [
+  {name:"Maya Johnson", bio:"Creative mind ✨"},
+  {name:"Daniel James", bio:"Tech and innovation"},
+  {name:"Amara Okafor", bio:"Sharing little moments"},
+  {name:"Leo Martins", bio:"Music and photography"},
+  {name:"Zara Williams", bio:"Learning something new every day"}
+];
+
+let currentUser = localStorage.getItem("ember_user") || "";
+let posts = JSON.parse(localStorage.getItem("ember_posts") || "[]");
+let following = JSON.parse(localStorage.getItem("ember_following") || "[]");
+let notifications = JSON.parse(localStorage.getItem("ember_notifications") || "[]");
+let messages = JSON.parse(localStorage.getItem("ember_messages") || "{}");
+let activeChat = "";
+
+function save() {
+  localStorage.setItem("ember_posts",JSON.stringify(posts));
+  localStorage.setItem("ember_following",JSON.stringify(following));
+  localStorage.setItem("ember_notifications",JSON.stringify(notifications));
+  localStorage.setItem("ember_messages",JSON.stringify(messages));
+}
+function initials(name) {
+  return name.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
+}
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function enterApp() {
+  const name=document.getElementById("displayName").value.trim();
+  if(!name) { alert("Please enter a display name."); return; }
+  currentUser=name;
+  localStorage.setItem("ember_user",currentUser);
+  startApp();
+}
+function startApp() {
+  document.getElementById("auth").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("headerName").textContent=currentUser;
+  document.getElementById("headerAvatar").textContent=initials(currentUser);
+  document.getElementById("profileAvatar").textContent=initials(currentUser);
+  document.getElementById("profileName").textContent=currentUser;
+  renderAll();
+}
+function showView(id,button) {
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  if(button) button.classList.add("active");
+  renderAll();
+}
+function createPost() {
+  const box=document.getElementById("postText");
+  const text=box.value.trim();
+  if(!text) { alert("Write something first!"); return; }
+  posts.unshift({
+    id:Date.now(),author:currentUser,text,
+    time:new Date().toLocaleString(),
+    likes:[],comments:[]
+  });
+  box.value="";
+  save(); renderAll();
+}
+function likePost(id) {
+  const p=posts.find(p=>p.id===id);
+  if(!p) return;
+  if(p.likes.includes(currentUser)) {
+    p.likes=p.likes.filter(x=>x!==currentUser);
+  } else {
+    p.likes.push(currentUser);
+    if(p.author!==currentUser) addNotification(currentUser+" liked your post.");
+  }
+  save(); renderAll();
+}
+function toggleComments(id) {
+  const el=document.getElementById("comments-"+id);
+  el.style.display=el.style.display==="block"?"none":"block";
+}
+function addComment(id) {
+  const input=document.getElementById("commentInput-"+id);
+  const value=input.value.trim();
+  if(!value) return;
+  const p=posts.find(p=>p.id===id);
+  p.comments.push({author:currentUser,text:value});
+  if(p.author!==currentUser) addNotification(currentUser+" commented on your post.");
+  save(); renderAll();
+}
+function addNotification(text) {
+  notifications.unshift({text,time:new Date().toLocaleString()});
+  notifications=notifications.slice(0,40);
+  save();
+}
+function renderPost(p) {
+  const liked=p.likes.includes(currentUser);
+  return `
+  <article class="card">
+    <div class="post-head">
+      <div class="avatar">${escapeHTML(initials(p.author))}</div>
+      <div><strong>${escapeHTML(p.author)}</strong><span class="muted">${escapeHTML(p.time)}</span></div>
+    </div>
+    <div class="post-text">${escapeHTML(p.text)}</div>
+    <div class="muted" style="margin-top:12px">${p.likes.length} likes · ${p.comments.length} comments</div>
+    <div class="post-actions">
+      <button class="action ${liked?"liked":""}" onclick="likePost(${p.id})">${liked?"♥ Liked":"♡ Like"}</button>
+      <button class="action" onclick="toggleComments(${p.id})">▢ Comment</button>
+    </div>
+    <div class="comment-area" id="comments-${p.id}">
+      ${p.comments.map(c=>`<div class="comment"><strong>${escapeHTML(c.author)}:</strong> ${escapeHTML(c.text)}</div>`).join("")}
+      <input id="commentInput-${p.id}" placeholder="Write a comment..." maxlength="300">
+      <button class="primary" onclick="addComment(${p.id})">Send</button>
+    </div>
+  </article>`;
+}
+function renderFeed(list=posts) {
+  document.getElementById("feed").innerHTML=list.length
+    ?list.map(renderPost).join("")
+    :'<div class="card empty">No posts yet. Be the first to share something!</div>';
+}
+function renderProfile() {
+  const mine=posts.filter(p=>p.author===currentUser);
+  document.getElementById("myPostCount").textContent=mine.length;
+  document.getElementById("myFollowerCount").textContent="Demo";
+  document.getElementById("myFollowingCount").textContent=following.length;
+  document.getElementById("myPosts").innerHTML=mine.length
+    ?mine.map(renderPost).join("")
+    :'<div class="card empty">Your posts will appear here.</div>';
+}
+function personHTML(person) {
+  const isFollowing=following.includes(person.name);
+  return `<div class="person">
+    <div class="avatar">${escapeHTML(initials(person.name))}</div>
+    <div class="person-info"><strong>${escapeHTML(person.name)}</strong><small>${escapeHTML(person.bio)}</small></div>
+    <button class="secondary" onclick="toggleFollow('${escapeHTML(person.name)}')">${isFollowing?"Following":"Follow"}</button>
+  </div>`;
+}
+function toggleFollow(name) {
+  if(following.includes(name)) following=following.filter(n=>n!==name);
+  else { following.push(name); addNotification("You followed "+name+"."); }
+  save(); renderAll();
+}
+function renderPeople() {
+  document.getElementById("peopleList").innerHTML=demoPeople.map(personHTML).join("");
+  document.getElementById("suggestedPeople").innerHTML=demoPeople.slice(0,3).map(personHTML).join("");
+}
+function renderNotifications() {
+  document.getElementById("notificationList").innerHTML=notifications.length
+    ?notifications.map(n=>`<div class="notice">${escapeHTML(n.text)}<div class="muted">${escapeHTML(n.time)}</div></div>`).join("")
+    :'<div class="empty">You're all caught up!</div>';
+}
+function openChat(name) {
+  activeChat=name;
+  renderMessages();
+}
+function renderMessages() {
+  document.getElementById("messagePeople").innerHTML=demoPeople.map(p=>
+    `<div class="message-row" onclick="openChat('${escapeHTML(p.name)}')">
+    <strong>${escapeHTML(p.name)}</strong><div class="muted">Open conversation</div></div>`
+  ).join("");
+  const area=document.getElementById("chatArea");
+  if(!activeChat) { area.innerHTML=""; return; }
+  const key=[currentUser,activeChat].sort().join("|");
+  const chat=messages[key]||[];
+  area.innerHTML=`<div class="message-window">
+    <h3>Chat with ${escapeHTML(activeChat)}</h3>
+    <div id="chatBubbles">
+      ${chat.map(m=>`<div class="bubble ${m.author===currentUser?"mine":""}"><strong>${escapeHTML(m.author)}:</strong> ${escapeHTML(m.text)}</div>`).join("")}
+    </div>
+    <input class="field" id="messageInput" placeholder="Write a demo message..." maxlength="500">
+    <button class="primary full" onclick="sendMessage()">Send message</button>
+  </div>`;
+}
+function sendMessage() {
+  const input=document.getElementById("messageInput");
+  const value=input.value.trim();
+  if(!value||!activeChat) return;
+  const key=[currentUser,activeChat].sort().join("|");
+  messages[key]=messages[key]||[];
+  messages[key].push({author:currentUser,text:value});
+  save(); renderMessages();
+}
+function searchPosts() {
+  const q=document.getElementById("searchInput").value.toLowerCase();
+  const results=posts.filter(p=>
+    p.text.toLowerCase().includes(q)||p.author.toLowerCase().includes(q)
+  );
+  showView("home");
+  renderFeed(results);
+}
+function renderAll() {
+  renderFeed();
+  renderProfile();
+  renderPeople();
+  renderNotifications();
+  renderMessages();
+}
+if(currentUser) startApp();
+</script>
+</body>
+</html>
