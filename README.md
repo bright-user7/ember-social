@@ -1,2 +1,2 @@
-# ember-social
-wEmber – A modern social media platform for sharing posts, connecting with friends, and building communities.
+# Kindora Social
+A welcoming social community for sharing posts, connecting with people, and building communities.

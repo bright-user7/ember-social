@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ember Social</title>
+<title>Kindora Social</title>
+<meta name="description" content="Kindora Social is a welcoming community to share posts, connect with people, and build communities.">
 <style>
 :root {
   --orange: #f26b38;
@@ -270,19 +271,19 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px
 
 <section id="auth">
   <div class="auth-card">
-    <div class="logo">ember.</div>
-    <h2>Welcome to Ember</h2>
+    <div class="logo">kindora.</div>
+    <h2>Welcome to Kindora</h2>
     <p>Share your world. Connect with people.</p>
     <label for="displayName">Your display name</label>
     <input class="field" id="displayName" placeholder="Enter your name" maxlength="35">
-    <button class="primary full" onclick="enterApp()">Continue to Ember</button>
+    <button class="primary full" onclick="enterApp()">Continue to Kindora</button>
     <p class="muted">This is a local demo account. No real password is collected.</p>
   </div>
 </section>
 
 <div id="app" class="hidden">
 <header>
-  <div class="logo">ember.</div>
+  <div class="logo">kindora.</div>
   <input class="search" id="searchInput" placeholder="Search posts and people..." oninput="searchPosts()">
   <div class="header-user">
     <span class="muted" id="headerName"></span>
@@ -303,7 +304,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px
       <button class="primary full" onclick="showView('home')">＋ Create a post</button>
     </div>
     <div class="card">
-      <h3>About Ember</h3>
+      <h3>About Kindora</h3>
       <p class="muted">A place to share ideas, discover people and stay connected.</p>
     </div>
   </aside>
@@ -320,7 +321,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px
     <section id="home" class="view active">
       <div class="card composer">
         <h2>What's happening?</h2>
-        <textarea id="postText" placeholder="Share something with the Ember community..." maxlength="1000"></textarea>
+        <textarea id="postText" placeholder="Share something with the Kindora community..." maxlength="1000"></textarea>
         <div class="composer-bottom">
           <span class="muted">Share your thoughts ✨</span>
           <button class="primary" onclick="createPost()">Publish post</button>
@@ -334,7 +335,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px
         <div class="profile-cover"></div>
         <div class="profile-top"><div class="avatar" id="profileAvatar">E</div></div>
         <h2 id="profileName" style="margin-top:12px"></h2>
-        <p class="muted">Welcome to my Ember profile!</p>
+        <p class="muted">Welcome to my Kindora profile!</p>
         <div class="stat-row">
           <div><strong id="myPostCount">0</strong><small class="muted">Posts</small></div>
           <div><strong id="myFollowerCount">0</strong><small class="muted">Followers</small></div>
@@ -382,7 +383,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px
     </div>
   </aside>
 </div>
-<footer>Ember Social · A community demo</footer>
+<footer>Kindora Social · A community demo</footer>
 </div>
 
 <script>
