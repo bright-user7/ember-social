@@ -277,8 +277,10 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px
     <label for="displayName">Your display name</label>
     <input class="field" id="displayName" placeholder="Enter your name" maxlength="35">
     <button class="primary full" onclick="enterApp()">Continue to Ember</button>
-    <p class="muted">This is a local demo account. No real password is collected.</p>
-  </div>
+    cc    <p class="muted">This is a local demo account. No real password is collected.</p>
+
+ d</iv>
+
 </section>
 
 <div id="app" class="hidden">
@@ -393,7 +395,8 @@ const demoPeople = [
   {name:"Amara Okafor", bio:"Sharing little moments"},
   {name:"Leo Martins", bio:"Music and photography"},
   {name:"Zara Williams", bio:"Learning something new every day"}
-];function enterApp() {
+
+function enterApp() {
   const name = document.getElementById("displayName").value.trim();
 
   if (!name) {
@@ -403,8 +406,11 @@ const demoPeople = [
 
   currentUser = name;
   writeStore("ember_user", JSON.stringify(currentUser));
-
   startApp();
+}
+
+
+
 }
 function save() {
   writeStore("ember_posts", JSON.stringify(posts));
