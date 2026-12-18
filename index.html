@@ -393,20 +393,26 @@ const demoPeople = [
   {name:"Amara Okafor", bio:"Sharing little moments"},
   {name:"Leo Martins", bio:"Music and photography"},
   {name:"Zara Williams", bio:"Learning something new every day"}
-];
+];function enterApp() {
+  const name = document.getElementById("displayName").value.trim();
 
-let currentUser = localStorage.getItem("ember_user") || "";
-let posts = JSON.parse(localStorage.getItem("ember_posts") || "[]");
-let following = JSON.parse(localStorage.getItem("ember_following") || "[]");
-let notifications = JSON.parse(localStorage.getItem("ember_notifications") || "[]");
-let messages = JSON.parse(localStorage.getItem("ember_messages") || "{}");
-let activeChat = "";
+  if (!name) {
+    alert("Please enter a display name.");
+    return;
+  }
 
+  currentUser = name;
+  writeStore("ember_user", JSON.stringify(currentUser));
+
+  startApp();
+}
 function save() {
-  localStorage.setItem("ember_posts",JSON.stringify(posts));
-  localStorage.setItem("ember_following",JSON.stringify(following));
-  localStorage.setItem("ember_notifications",JSON.stringify(notifications));
-  localStorage.setItem("ember_messages",JSON.stringify(messages));
+  writeStore("ember_posts", JSON.stringify(posts));
+  writeStore("ember_following", JSON.stringify(following));
+  writeStore("ember_notifications", JSON.stringify(notifications));
+  writeStore("ember_messages", JSON.stringify(messages));
+}
+
 }
 function initials(name) {
   return name.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
@@ -415,14 +421,33 @@ function escapeHTML(s) {
   return String(s).replace(/[&<>"']/g,c=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
-}
-function enterApp() {
-  const name=document.getElementById("displayName").value.trim();
-  if(!name) { alert("Please enter a display name."); return; }
-  currentUser=name;
-  localStorage.setItem("ember_user",currentUser);
+  function enterApp() {
+  const name = document.getElementById("displayName").value.trim();
+
+  if (!name) {
+    alert("Please enter a display name.");
+    return;
+  }
+
+  currentUser = name;
+  writeStore("ember_user", JSON.stringify(currentUser));
+
   startApp();
 }
+}function enterApp() {
+  const name = document.getElementById("displayName").value.trim();
+
+  if (!name) {
+    alert("Please enter a display name.");
+    return;
+  }
+
+  currentUser = name;
+  writeStore("ember_user", JSON.stringify(currentUser));
+
+  startApp();
+}
+ }  
 function startApp() {
   document.getElementById("auth").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
