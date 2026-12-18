@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -277,10 +276,8 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px
     <label for="displayName">Your display name</label>
     <input class="field" id="displayName" placeholder="Enter your name" maxlength="35">
     <button class="primary full" onclick="enterApp()">Continue to Ember</button>
-    cc    <p class="muted">This is a local demo account. No real password is collected.</p>
-
- d</iv>
-
+    <p class="muted">This is a local demo account. No real password is collected.</p>
+  </div>
 </section>
 
 <div id="app" class="hidden">
@@ -395,30 +392,37 @@ const demoPeople = [
   {name:"Amara Okafor", bio:"Sharing little moments"},
   {name:"Leo Martins", bio:"Music and photography"},
   {name:"Zara Williams", bio:"Learning something new every day"}
+];
+
+function readStore(key, fallback) {
+  const value = localStorage.getItem(key);
+  return value === null ? fallback : JSON.parse(value);
+}
+function writeStore(key, value) {
+  localStorage.setItem(key, value);
+}
+let currentUser = readStore("ember_user", null);
+let posts = readStore("ember_posts", []);
+let following = readStore("ember_following", []);
+let notifications = readStore("ember_notifications", []);
+let messages = readStore("ember_messages", {});
+let activeChat = null;
 
 function enterApp() {
   const name = document.getElementById("displayName").value.trim();
-
   if (!name) {
     alert("Please enter a display name.");
     return;
   }
-
   currentUser = name;
   writeStore("ember_user", JSON.stringify(currentUser));
   startApp();
-}
-
-
-
 }
 function save() {
   writeStore("ember_posts", JSON.stringify(posts));
   writeStore("ember_following", JSON.stringify(following));
   writeStore("ember_notifications", JSON.stringify(notifications));
   writeStore("ember_messages", JSON.stringify(messages));
-}
-
 }
 function initials(name) {
   return name.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
@@ -427,33 +431,7 @@ function escapeHTML(s) {
   return String(s).replace(/[&<>"']/g,c=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
-  function enterApp() {
-  const name = document.getElementById("displayName").value.trim();
-
-  if (!name) {
-    alert("Please enter a display name.");
-    return;
-  }
-
-  currentUser = name;
-  writeStore("ember_user", JSON.stringify(currentUser));
-
-  startApp();
 }
-}function enterApp() {
-  const name = document.getElementById("displayName").value.trim();
-
-  if (!name) {
-    alert("Please enter a display name.");
-    return;
-  }
-
-  currentUser = name;
-  writeStore("ember_user", JSON.stringify(currentUser));
-
-  startApp();
-}
- }  
 function startApp() {
   document.getElementById("auth").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
@@ -566,7 +544,7 @@ function renderPeople() {
 function renderNotifications() {
   document.getElementById("notificationList").innerHTML=notifications.length
     ?notifications.map(n=>`<div class="notice">${escapeHTML(n.text)}<div class="muted">${escapeHTML(n.time)}</div></div>`).join("")
-    :'<div class="empty">You're all caught up!</div>';
+    :"<div class=\"empty\">You're all caught up!</div>";
 }
 function openChat(name) {
   activeChat=name;
